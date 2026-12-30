@@ -1,0 +1,44 @@
+> scripts\sepolia.cmd deploy-token
+  (npx hardhat ignition deploy ignition/modules/Token20.ts --network sepolia --verify), 05.12.2026
+  Протокол скопирован из окна терминала; строка ввода пароля хранилища опущена.
+
+√ Confirm deploy to network sepolia (11155111)? ... yes
+Hardhat Ignition 🚀
+
+Deploying [ Token20Module ]
+
+Batch #1
+  Executed Token20Module#ProjectToken
+
+[ Token20Module ] successfully deployed 🚀
+
+Deployed Addresses
+
+Token20Module#ProjectToken - 0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81
+
+Verifying deployed contracts
+
+Verifying contract "contracts/ProjectToken.sol:ProjectToken" for network sepolia...
+
+=== Etherscan ===
+📤 Submitted source code for verification on Etherscan:
+  contracts/ProjectToken.sol:ProjectToken
+  Address: 0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81
+⏳ Waiting for verification result...
+✅ Contract verified successfully on Etherscan!
+  contracts/ProjectToken.sol:ProjectToken
+  Explorer: https://sepolia.etherscan.io/address/0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81#code
+
+=== Blockscout ===
+📤 Submitted source code for verification on Blockscout:
+  contracts/ProjectToken.sol:ProjectToken
+  Address: 0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81
+⏳ Waiting for verification result...
+✅ Contract verified successfully on Blockscout!
+  contracts/ProjectToken.sol:ProjectToken
+  Explorer: https://eth-sepolia.blockscout.com/address/0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81#code
+
+=== Sourcify ===
+The contract at 0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81 has already been verified on Sourcify.
+If you need to verify a partially verified contract, please use the --force flag.
+Explorer: https://sourcify.dev/server/repo-ui/11155111/0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81

@@ -1,0 +1,49 @@
+Развертывание AssetCertificate в Sepolia через Remix IDE 2.6.19 и MetaMask (05.12.2026)
+Данные получены из сети Sepolia (sepolia.etherscan.io и RPC-узел ethereum-sepolia-rpc.publicnode.com).
+
+Аккаунт (Account 1, владелец коллекции): 0x414fA67e69A30D4F99e17E9B327f9E73d8D08D13
+  Аккаунт MetaMask переведен в режим EIP-7702: код аккаунта 0xef0100 63c0c19a282a1b52b07dd5a65b58948a07dae32b
+  (делегирование контракту EIP7702StatelessDeleGator, имя по данным Blockscout).
+
+Компиляция в Remix: solc 0.8.30+commit.73712a01, EVM prague, optimizer 200; файл AssetCertificate.sol (импорт @openzeppelin/contracts@5.6.1).
+Окружение Remix: Browser Extension -> MetaMask, сеть Sepolia (11155111).
+
+Развертывание: AssetCertificate("Asset Certificate", "ACERT", 0x414fA67e69A30D4F99e17E9B327f9E73d8D08D13)
+  Адрес контракта: 0xc8a7CEdDDd449f4e09bBAaa8b60721930Fa0B558
+  Транзакция: 0x8a6c50645c3e7904e38422509041e0c681720977898e6cf722d1834a99349e12
+  Блок 12273460, 05.12.2026 03:09:48 UTC, статус Success, тип 2 (EIP-1559)
+  Газ: лимит 10 217 097, использовано 10 135 489 (99,2 %); цена 1,500517739 Gwei; комиссия 0,015208481037939371 ETH
+  Remix 2.6.19 после подписи вывел сообщение "creation of AssetCertificate errored: _context7.t3.error.indexOf is not a function"
+  и не добавил контракт в Deployed Contracts; транзакция при этом включена в блок успешно. Контракт добавлен в Remix кнопкой Add Contract.
+
+Выпуск NFT (safeMint(0x414f...8D13), подпись в MetaMask):
+  MetaMask отправил вызовы через контракт DelegationManager 0xdb9b1e94b5b69df7e401ddbede43491141047db3
+  (функция redeemDelegations, селектор 0xcef6d209; внутри - вызов safeMint, селектор 0x40d097c3, к контракту 0xc8a7...B558).
+  id 0: tx 0xd86a1c5a2de5b21f9f1886942408893708d9b44cfa2c5ad2e0b032cf7cbdfc79, блок 12273507, Success, газ 567 096
+  id 1: tx 0x7829182831e98ed1b3ed18dd835af4a6e7f4c733f2dbf01ab5a597dcb062230c, блок 12273515, Success, газ 479 176
+  id 2: tx 0x9b6433998e9597dd307e5974e49a27d7365d80a92078262d1cad9959460043df, блок 12273522, Success, газ 479 176
+  balanceOf(0x414f...8D13) = 3
+
+Сверка байт-кода: локальная компиляция стандартного JSON-входа remix/AssetCertificate.sepolia-standard-input.json
+(22 исходных файла, переводы строк основного файла CRLF, как сохранил Remix) совпадает с кодом контракта в сети полностью,
+включая метаданные (6193 байта).  id 3: tx 0x992fba72580c084f4684524c10999750e66f015b8eb647a768684659c81bdad3, блок 12273567, Success, газ 479 176
+        (дополнительный вызов safeMint, выполненный при демонстрации; токен также выпущен на Account 1)
+
+Метаданные: tokenURI(0..2), прочитанные из сети, декодируются в JSON с полями name "Asset Certificate #N",
+description "Сертификат актива № N" и изображением SVG (data:image/svg+xml;base64, 482 символа).
+
+Работа с кошельком MetaMask (расширение для Microsoft Edge), 05.12.2026:
+  М1 Импорт NFT по адресу контракта и ID (0, 1, 2, 3): карточки "Asset Certificate #N" с изображением, описанием,
+     адресом контракта и стандартом ERC721. Карточка #1 сначала отобразилась без метаданных; пользователь удалил ее
+     и импортировал повторно, после чего она отображается корректно.
+  М2 Импорт ERC-20 PRJ (0x78d97B8D6e4aee31a462D0bC9Aa223A4f6C31E81) как пользовательского токена: символ PRJ,
+     18 десятичных знаков подставлены автоматически, баланс Account 1 - 1,00 млн PRJ.
+  М3 Перевод 100 PRJ с Account 1 на Account 2 (0x8779a1fc2c0b64333fe7c19e5a7ecd72c260ead5), подпись в MetaMask:
+     tx 0xfa423799f526c02e464308b87b417f790f630bf24ff822157d88dda0e515d59d, блок 12273595, Success, газ 143 111
+     (транзакция направлена непосредственно контракту токена).
+  М4 Перевод NFT #2 с Account 1 на Account 2, подпись в MetaMask:
+     tx 0x874233ef32da073765596d5befb534ba8a6ce73392d362f3955b24b4e656cd93, блок 12273603, Success, газ 158 601
+     (транзакция направлена непосредственно контракту AssetCertificate).
+  М5 Сверка по данным сети: Account 1 - 3 NFT, 999 900 PRJ; Account 2 - 1 NFT (ownerOf(2) = Account 2), 100 PRJ.
+     Account 2 в MetaMask: вкладка NFT - Asset Certificate #2, вкладка Токены - 100 PRJ.
+Снимки экрана: test_evidence/sepolia/s01-s10 (до 17.12.2026 – manual_test_evidence/sepolia).

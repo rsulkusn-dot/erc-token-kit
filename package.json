@@ -1,0 +1,19 @@
+{
+  "name": "erc-token-kit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Methodology kit for ERC-20 and ERC-721 token contracts (VKR)",
+  "license": "MIT",
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox-viem": "5.0.7",
+    "@types/node": "26.6.11",
+    "hardhat": "3.24.0",
+    "solhint": "6.2.5",
+    "typescript": "7.0.2",
+    "viem": "2.58.8"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "5.6.1"
+  }
+}

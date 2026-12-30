@@ -1,0 +1,18 @@
+{
+  "ProjectToken": {
+    "slither": [],
+    "check_erc": {
+      "exit": 0,
+      "unchecked_items": [
+        "\t[ ] ProjectToken is not protected for the ERC20 approval race condition"
+      ]
+    }
+  },
+  "AssetCertificate": {
+    "slither": [],
+    "check_erc": {
+      "exit": 0,
+      "unchecked_items": []
+    }
+  }
+}

@@ -1,0 +1,60 @@
+> npx hardhat ignition deploy ignition/modules/ProjectToken.ts --network localhost
+Hardhat Ignition starting for [ Token20Module ]...
+Hardhat Ignition 🚀
+
+Deploying [ Token20Module ]
+
+Batch #1
+  Executing Token20Module#ProjectToken...
+  Executed Token20Module#ProjectToken
+
+[ Token20Module ] successfully deployed 🚀
+
+Deployed Addresses
+
+Token20Module#ProjectToken - 0x5FbDB2315678afecb367f032d93F642f64180aa3
+
+> npx hardhat ignition deploy ignition/modules/AssetCertificate.ts --network localhost
+Hardhat Ignition starting for [ AssetCertificateModule ]...
+Hardhat Ignition 🚀
+
+Resuming existing deployment from .\ignition\deployments\chain-31337
+
+Deploying [ AssetCertificateModule ]
+
+Warning - previously executed futures are not in the module:
+ - Token20Module#ProjectToken
+
+Batch #1
+  Executing AssetCertificateModule#AssetCertificate...
+  Executed AssetCertificateModule#AssetCertificate
+
+[ AssetCertificateModule ] successfully deployed 🚀
+
+Deployed Addresses
+
+Token20Module#ProjectToken - 0x5FbDB2315678afecb367f032d93F642f64180aa3
+AssetCertificateModule#AssetCertificate - 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+
+> npx hardhat ignition transactions chain-31337
+Logging transactions for deployment chain-31337
+
+Transaction 1:
+  - Type: Contract Deployment
+  - Status: SUCCESS
+  - TxHash: 0xa275449234c9a29693c4bf5a51b75713b405eda865cb659081642339314e1c1c
+  - From: 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  - Name: ProjectToken
+  - Address: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+  - Params: ['Project Token','PRJ','10000000000000000000000000n','1000000000000000000000000n','0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266','259200n']
+  - Value: '0n'
+
+Transaction 2:
+  - Type: Contract Deployment
+  - Status: SUCCESS
+  - TxHash: 0x16d079c655e04e99e0f462b17c5b7685f00fabd5468acfd4f52ab948a0ccd2f7
+  - From: 0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266
+  - Name: AssetCertificate
+  - Address: 0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512
+  - Params: ['Asset Certificate','ACERT','0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266']
+  - Value: '0n'

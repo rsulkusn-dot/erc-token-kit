@@ -1,0 +1,9 @@
+{
+  "standard": "ERC-20",
+  "name": "Project Token",
+  "symbol": "PRJ",
+  "decimals": 18,
+  "initialSupply": "1000000000000000000000000",
+  "cap": "10000000000000000000000000",
+  "adminDelaySeconds": 259200
+}

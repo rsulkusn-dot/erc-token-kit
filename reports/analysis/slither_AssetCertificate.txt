@@ -1,0 +1,4 @@
+contracts/AssetCertificate.sol analyzed (24 contracts with 102 detectors), 0 result(s) found
+Multiple frameworks detected: solc, Solc-json. Using solc (highest priority). Use --compile-force-framework to override.
+'solc --version' running
+'solc @openzeppelin/=node_modules/@openzeppelin/ contracts/AssetCertificate.sol --combined-json abi,ast,bin,bin-runtime,srcmap,srcmap-runtime,userdoc,devdoc,hashes --allow-paths .,Desktop\Диплом\ВКР_работа\erc-token-kit\contracts' running

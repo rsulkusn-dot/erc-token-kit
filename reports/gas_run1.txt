@@ -1,0 +1,10 @@
+﻿Операция                          Газ
+ERC-20: развертывание         1544823
+ERC-20: transfer                53819
+ERC-20: approve                 46393
+ERC-20: transferFrom            59923
+ERC-20: mint                    56136
+ERC-20: burn                    36101
+ERC-721: развертывание        1478975
+ERC-721: safeMint               96045
+ERC-721: transferFrom           57357
